@@ -21,10 +21,23 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('Remove an article title for the existing article', async () => {
-  await viewArticlePage.clickEditArticleButton();
-  await editArticlePage.assertTitleFieldHasValue(article.title);
-  await editArticlePage.fillTitleField('');
-  await editArticlePage.clickUpdateArticleButton();
+  await test.step('Open the edit article form', async () => {
+    await viewArticlePage.clickEditArticleButton();
+  });
 
-  await editArticlePage.assertErrorMessageContainsText(TITLE_CANNOT_BE_EMPTY);
+  await test.step('Check the form has the current title', async () => {
+    await editArticlePage.assertTitleFieldHasValue(article.title);
+  });
+
+  await test.step('Clear the title', async () => {
+    await editArticlePage.fillTitleField('');
+  });
+
+  await test.step('Update the article', async () => {
+    await editArticlePage.clickUpdateArticleButton();
+  });
+
+  await test.step('Check the empty title error is shown', async () => {
+    await editArticlePage.assertErrorMessageContainsText(TITLE_CANNOT_BE_EMPTY);
+  });
 });

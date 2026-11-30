@@ -44,7 +44,7 @@ export class CreateArticlePage {
       await this.fillDescriptionField(article.description);
       await this.fillTextField(article.text);
 
-      for (const tag of article.tags) {
+      for (const tag of article.tags ?? []) {
         await this.fillTagField(tag);
       }
 
