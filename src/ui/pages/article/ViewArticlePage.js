@@ -15,6 +15,13 @@ export class ViewArticlePage {
     });
   }
 
+  async reloadArticlePage() {
+    await test.step(`Reload the article page`, async () => {
+      await this.page.waitForURL(url => !url.pathname.includes('/editor/'));
+      await this.page.reload();
+    });
+  }
+
   async assertArticleTitleIsVisible(title) {
     await test.step(`Assert the article has correct title'`, async () => {
       await expect(this.articleTitleHeader).toContainText(title);
