@@ -22,12 +22,31 @@ test.beforeEach(async ({ page }) => {
 test('Add the tag for the existing article without tags', async () => {
   const newTag = generateNewArticleData(1).tags[0];
 
-  await viewArticlePage.clickEditArticleButton();
-  await editArticlePage.assertTitleFieldHasValue(article.title);
-  await editArticlePage.fillTagField(newTag);
-  await editArticlePage.clickUpdateArticleButton();
-  await viewArticlePage.reloadArticlePage();
+  await test.step('Open the edit article form', async () => {
+    await viewArticlePage.clickEditArticleButton();
+  });
 
-  await viewArticlePage.clickEditArticleButton();
-  await editArticlePage.assertTagIsVisible(newTag);
+  await test.step('Check the form has the current title', async () => {
+    await editArticlePage.assertTitleFieldHasValue(article.title);
+  });
+
+  await test.step('Add the new tag', async () => {
+    await editArticlePage.fillTagField(newTag);
+  });
+
+  await test.step('Update the article', async () => {
+    await editArticlePage.clickUpdateArticleButton();
+  });
+
+  await test.step('Reload the article page', async () => {
+    await viewArticlePage.reloadArticlePage();
+  });
+
+  await test.step('Open the edit article form again', async () => {
+    await viewArticlePage.clickEditArticleButton();
+  });
+
+  await test.step('Check the form has the new tag', async () => {
+    await editArticlePage.assertTagIsVisible(newTag);
+  });
 });

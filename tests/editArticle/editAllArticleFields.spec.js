@@ -22,14 +22,49 @@ test.beforeEach(async ({ page }) => {
 test('Edit the title, description and text at once', async () => {
   const newArticle = generateNewArticleData();
 
-  await viewArticlePage.clickEditArticleButton();
-  await editArticlePage.assertTitleFieldHasValue(article.title);
-  await editArticlePage.fillTitleField(newArticle.title);
-  await editArticlePage.fillDescriptionField(newArticle.description);
-  await editArticlePage.fillTextField(newArticle.text);
-  await editArticlePage.clickUpdateArticleButton();
-  await viewArticlePage.reloadArticlePage();
+  await test.step('Open the edit article form', async () => {
+    await viewArticlePage.clickEditArticleButton();
+  });
 
-  await viewArticlePage.assertArticleTitleIsVisible(newArticle.title);
-  await viewArticlePage.assertArticleTextIsVisible(newArticle.text);
+  await test.step('Check the form has the current title', async () => {
+    await editArticlePage.assertTitleFieldHasValue(article.title);
+  });
+
+  await test.step('Enter the new title', async () => {
+    await editArticlePage.fillTitleField(newArticle.title);
+  });
+
+  await test.step('Enter the new description', async () => {
+    await editArticlePage.fillDescriptionField(newArticle.description);
+  });
+
+  await test.step('Enter the new text', async () => {
+    await editArticlePage.fillTextField(newArticle.text);
+  });
+
+  await test.step('Update the article', async () => {
+    await editArticlePage.clickUpdateArticleButton();
+  });
+
+  await test.step('Reload the article page', async () => {
+    await viewArticlePage.reloadArticlePage();
+  });
+
+  await test.step('Check the article has the new title', async () => {
+    await viewArticlePage.assertArticleTitleIsVisible(newArticle.title);
+  });
+
+  await test.step('Check the article has the new text', async () => {
+    await viewArticlePage.assertArticleTextIsVisible(newArticle.text);
+  });
+
+  await test.step('Open the edit article form again', async () => {
+    await viewArticlePage.clickEditArticleButton();
+  });
+
+  await test.step('Check the form has the new description', async () => {
+    await editArticlePage.assertDescriptionFieldHasValue(
+      newArticle.description,
+    );
+  });
 });

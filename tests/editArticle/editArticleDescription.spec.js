@@ -22,12 +22,31 @@ test.beforeEach(async ({ page }) => {
 test('Edit the article description for the existing article', async () => {
   const newDescription = generateNewArticleData().description;
 
-  await viewArticlePage.clickEditArticleButton();
-  await editArticlePage.assertDescriptionFieldHasValue(article.description);
-  await editArticlePage.fillDescriptionField(newDescription);
-  await editArticlePage.clickUpdateArticleButton();
-  await viewArticlePage.reloadArticlePage();
+  await test.step('Open the edit article form', async () => {
+    await viewArticlePage.clickEditArticleButton();
+  });
 
-  await viewArticlePage.clickEditArticleButton();
-  await editArticlePage.assertDescriptionFieldHasValue(newDescription);
+  await test.step('Check the form has the current description', async () => {
+    await editArticlePage.assertDescriptionFieldHasValue(article.description);
+  });
+
+  await test.step('Enter the new description', async () => {
+    await editArticlePage.fillDescriptionField(newDescription);
+  });
+
+  await test.step('Update the article', async () => {
+    await editArticlePage.clickUpdateArticleButton();
+  });
+
+  await test.step('Reload the article page', async () => {
+    await viewArticlePage.reloadArticlePage();
+  });
+
+  await test.step('Open the edit article form again', async () => {
+    await viewArticlePage.clickEditArticleButton();
+  });
+
+  await test.step('Check the form has the new description', async () => {
+    await editArticlePage.assertDescriptionFieldHasValue(newDescription);
+  });
 });

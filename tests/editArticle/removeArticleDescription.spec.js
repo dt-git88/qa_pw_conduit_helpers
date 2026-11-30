@@ -21,12 +21,25 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('Remove an article description for the existing article', async () => {
-  await viewArticlePage.clickEditArticleButton();
-  await editArticlePage.assertDescriptionFieldHasValue(article.description);
-  await editArticlePage.fillDescriptionField('');
-  await editArticlePage.clickUpdateArticleButton();
+  await test.step('Open the edit article form', async () => {
+    await viewArticlePage.clickEditArticleButton();
+  });
 
-  await editArticlePage.assertErrorMessageContainsText(
-    DESCRIPTION_CANNOT_BE_EMPTY,
-  );
+  await test.step('Check the form has the current description', async () => {
+    await editArticlePage.assertDescriptionFieldHasValue(article.description);
+  });
+
+  await test.step('Clear the description', async () => {
+    await editArticlePage.fillDescriptionField('');
+  });
+
+  await test.step('Update the article', async () => {
+    await editArticlePage.clickUpdateArticleButton();
+  });
+
+  await test.step('Check the empty description error is shown', async () => {
+    await editArticlePage.assertErrorMessageContainsText(
+      DESCRIPTION_CANNOT_BE_EMPTY,
+    );
+  });
 });

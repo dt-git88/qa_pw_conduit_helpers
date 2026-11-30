@@ -22,12 +22,31 @@ test.beforeEach(async ({ page }) => {
 test('Remove an article tag for the existing article with tag', async () => {
   const tag = article.tags[0];
 
-  await viewArticlePage.clickEditArticleButton();
-  await editArticlePage.assertTagIsVisible(tag);
-  await editArticlePage.removeTag(tag);
-  await editArticlePage.clickUpdateArticleButton();
-  await viewArticlePage.reloadArticlePage();
+  await test.step('Open the edit article form', async () => {
+    await viewArticlePage.clickEditArticleButton();
+  });
 
-  await viewArticlePage.clickEditArticleButton();
-  await editArticlePage.assertTagIsNotVisible(tag);
+  await test.step('Check the form has the tag', async () => {
+    await editArticlePage.assertTagIsVisible(tag);
+  });
+
+  await test.step('Remove the tag', async () => {
+    await editArticlePage.removeTag(tag);
+  });
+
+  await test.step('Update the article', async () => {
+    await editArticlePage.clickUpdateArticleButton();
+  });
+
+  await test.step('Reload the article page', async () => {
+    await viewArticlePage.reloadArticlePage();
+  });
+
+  await test.step('Open the edit article form again', async () => {
+    await viewArticlePage.clickEditArticleButton();
+  });
+
+  await test.step('Check the form does not have the tag', async () => {
+    await editArticlePage.assertTagIsNotVisible(tag);
+  });
 });

@@ -22,11 +22,27 @@ test.beforeEach(async ({ page }) => {
 test('Edit the article text for the existing article', async () => {
   const newText = generateNewArticleData().text;
 
-  await viewArticlePage.clickEditArticleButton();
-  await editArticlePage.assertTitleFieldHasValue(article.title);
-  await editArticlePage.fillTextField(newText);
-  await editArticlePage.clickUpdateArticleButton();
-  await viewArticlePage.reloadArticlePage();
+  await test.step('Open the edit article form', async () => {
+    await viewArticlePage.clickEditArticleButton();
+  });
 
-  await viewArticlePage.assertArticleTextIsVisible(newText);
+  await test.step('Check the form has the current title', async () => {
+    await editArticlePage.assertTitleFieldHasValue(article.title);
+  });
+
+  await test.step('Enter the new text', async () => {
+    await editArticlePage.fillTextField(newText);
+  });
+
+  await test.step('Update the article', async () => {
+    await editArticlePage.clickUpdateArticleButton();
+  });
+
+  await test.step('Reload the article page', async () => {
+    await viewArticlePage.reloadArticlePage();
+  });
+
+  await test.step('Check the article has the new text', async () => {
+    await viewArticlePage.assertArticleTextIsVisible(newText);
+  });
 });
